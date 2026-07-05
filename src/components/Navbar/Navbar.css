@@ -85,7 +85,7 @@
 }
 
 .hamburger {
-    display: none;
+    display: none; /* Esconde o botão hamburguer no computador */
     font-size: 1.8rem;
     cursor: pointer;
     color: var(--cor-texto-principal);
@@ -100,26 +100,37 @@
     background: rgba(0, 0, 0, 0.6);
     backdrop-filter: blur(3px);
     z-index: 999;
-
-    top: 0;
-    right: -100%;
-    transition: right 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-    background: rgba(26, 22, 38, 0.95);
-    padding-top: 100px;
-    gap: 30px;
-    box-shadow: -10px 0px 30px -15px rgba(2, 12, 27, 0.7);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    z-index: 1000;
 }
 
-.nav-menu.active {
-    right: 0;
-}
+/* ========================================= */
+/* CONFIGURAÇÕES PARA CELULAR / RESPONSIVO   */
+/* ========================================= */
+@media screen and (max-width: 768px) {
+    .hamburger {
+        display: block; /* Mostra o botão hamburguer no celular */
+        position: relative;
+        z-index: 1001;
+    }
 
-.hamburger {
-    display: block;
-    position: relative;
-    z-index: 1001;
-}
+    .nav-menu {
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        top: 0;
+        right: -100%; /* Esconde o menu fora da tela */
+        width: 250px; /* Largura do menu lateral */
+        height: 100vh;
+        background: rgba(26, 22, 38, 0.95);
+        padding-top: 100px;
+        gap: 30px;
+        box-shadow: -10px 0px 30px -15px rgba(2, 12, 27, 0.7);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        z-index: 1000;
+        transition: right 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    .nav-menu.active {
+        right: 0; /* Desliza o menu para dentro da tela quando ativo */
+    }
 }

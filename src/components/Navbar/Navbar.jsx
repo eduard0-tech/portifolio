@@ -8,61 +8,16 @@ const Navbar = () => {
     const [isOpen, setIsOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
 
-    const toggleMenu = () => {
-        setIsOpen(!isOpen);
-    };
-
-    const closeMobileMenu = () => {
-        if (isOpen) {
-            setIsOpen(false);
-        }
-    };
+    const toggleMenu = () => setIsOpen(!isOpen);
+    const closeMobileMenu = () => setIsOpen(false);
 
     useEffect(() => {
         const handleScroll = () => {
-            if (window.scrollY > 50) {
-                setScrolled(true);
-            } else {
-                setScrolled(false);
-            }
+            setScrolled(window.scrollY > 50);
         };
-
         window.addEventListener('scroll', handleScroll);
-        return () => {
-            window.removeEventListener('scroll', handleScroll);
-        };
+        return () => window.removeEventListener('scroll', handleScroll);
     }, []);
-
-    const menuVariants = {
-        hidden: { opacity: 0, y: -20 },
-        visible: {
-            opacity: 1,
-            y: 0,
-            transition: {
-                duration: 0.3,
-                ease: 'easeOut',
-            },
-        },
-        exit: {
-            opacity: 0,
-            y: -20,
-            transition: {
-                duration: 0.2,
-            },
-        },
-    };
-
-    const menuItemVariants = {
-        hidden: { opacity: 0, x: -20 },
-        visible: (i) => ({
-            opacity: 1,
-            x: 0,
-            transition: {
-                delay: i * 0.1,
-                duration: 0.3,
-            },
-        }),
-    };
 
     const linkHoverVariants = {
         hover: {
@@ -79,20 +34,14 @@ const Navbar = () => {
             transition={{ duration: 0.5, ease: 'easeOut' }}
         >
             <div className="navbar-container">
-                <motion.div
-                    whileHover={{ scale: 1.1 }}
-                    whileTap={{ scale: 0.95 }}
-                >
+                <motion.div whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.95 }}>
                     <Link to="hero" smooth={true} duration={500} className="nav-logo">
                         LE
                     </Link>
                 </motion.div>
 
-                <motion.div
-                    className="hamburger"
-                    onClick={toggleMenu}
-                    whileTap={{ scale: 0.9 }}
-                >
+                {/* Botão Hamburguer */}
+                <motion.div className="hamburger" onClick={toggleMenu} whileTap={{ scale: 0.9 }}>
                     <AnimatePresence mode="wait">
                         <motion.div
                             key={isOpen ? 'times' : 'bars'}
@@ -106,25 +55,11 @@ const Navbar = () => {
                     </AnimatePresence>
                 </motion.div>
 
-                <motion.ul
-                    className={isOpen ? 'nav-menu active' : 'nav-menu'}
-                    variants={menuVariants}
-                    initial="hidden"
-                    animate={isOpen ? 'visible' : 'hidden'}
-                >
-                    {['Sobre', 'Projetos', 'Contato'].map((item, i) => (
-                        <motion.li
-                            key={item}
-                            className="nav-item"
-                            custom={i}
-                            variants={menuItemVariants}
-                            initial="hidden"
-                            animate={isOpen ? 'visible' : 'hidden'}
-                        >
-                            <motion.div
-                                variants={linkHoverVariants}
-                                whileHover="hover"
-                            >
+                {/* Menu de Navegação */}
+                <ul className={isOpen ? 'nav-menu active' : 'nav-menu'}>
+                    {['Sobre', 'Projetos', 'Contato'].map((item) => (
+                        <li key={item} className="nav-item">
+                            <motion.div variants={linkHoverVariants} whileHover="hover">
                                 <Link
                                     to={item.toLowerCase()}
                                     spy={true}
@@ -136,9 +71,11 @@ const Navbar = () => {
                                     {item}
                                 </Link>
                             </motion.div>
-                        </motion.li>
+                        </li>
                     ))}
-                </motion.ul>
+                </ul>
+
+                {/* Fundo escuro quando o menu mobile está aberto */}
                 <AnimatePresence>
                     {isOpen && (
                         <motion.div
